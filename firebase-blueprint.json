@@ -1,0 +1,208 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and private profile data (PII isolated to owner or admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 180 },
+        "employeeId": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": {
+          "type": "string",
+          "enum": ["Administrator", "Desk Executive", "Medical Officer", "Senior Medical Officer", "Accounts", "Insurer Viewer"]
+        },
+        "branch": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "department": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "insurerScope": { "type": "string", "maxLength": 80 },
+        "mobile": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "branch", "department", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server/admin-controlled administrator grant document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "CashlessClaim": {
+      "title": "CashlessClaim",
+      "description": "Enterprise cashless health claim record managed through sequential adjudication stages.",
+      "type": "object",
+      "properties": {
+        "claimNumber": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "relation": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "genderAge": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "corporate": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "employeeNo": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "coverWindow": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "policyNumber": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "insurer": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "hospital": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "rohiniId": { "type": "string", "maxLength": 40 },
+        "treatingDoctor": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "roomCategory": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "roomRentPerDay": { "type": "number" },
+        "roomRentLimitPerDay": { "type": "number" },
+        "totalSumInsured": { "type": "number" },
+        "availableFloater": { "type": "number" },
+        "admissionDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "diagnosis": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "treatmentLine": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "estimatedAmount": { "type": "number" },
+        "initialApprovedAmount": { "type": "number" },
+        "finalApprovedAmount": { "type": "number" },
+        "coPayPercent": { "type": "number" },
+        "stage": {
+          "type": "string",
+          "enum": ["Registered", "Under Review", "Query Raised", "Initial Approval", "Enhancement", "Final Bill", "Finally Approved", "Denied", "Closed"]
+        },
+        "slaMinutesElapsed": { "type": "number" },
+        "slaPaused": { "type": "boolean" },
+        "denialReason": { "type": "string", "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "branch": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "claimNumber", "memberId", "memberName", "corporate", "policyNumber",
+        "insurer", "hospital", "treatingDoctor", "roomCategory", "admissionDate",
+        "diagnosis", "estimatedAmount", "stage", "branch", "ownerId", "createdAt", "updatedAt"
+      ]
+    },
+    "AuditEvent": {
+      "title": "AuditEvent",
+      "description": "Immutable chronological audit trail event belonging to a claim.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "actorRole": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "branch": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "detail": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "actorName", "actorRole", "branch", "detail", "createdBy", "createdAt"]
+    },
+    "BillLineItem": {
+      "title": "BillLineItem",
+      "description": "Line-by-line hospital final bill item with proportionate deduction rules.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "qty": { "type": "number" },
+        "billed": { "type": "number" },
+        "deducted": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 160 },
+        "admissible": { "type": "number" },
+        "exemptFromRatio": { "type": "boolean" },
+        "nonPayableDeduction": { "type": "number" },
+        "sortOrder": { "type": "number" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "description", "qty", "billed", "deducted", "reason", "admissible", "exemptFromRatio", "nonPayableDeduction", "sortOrder", "updatedBy", "updatedAt"]
+    },
+    "ClaimDocument": {
+      "title": "ClaimDocument",
+      "description": "Versioned document metadata attached to a cashless claim (binary content is not stored in Firestore).",
+      "type": "object",
+      "properties": {
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "docType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "version": { "type": "number" },
+        "sizeLabel": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "uploadedBy": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Active", "Verified", "Superseded"] },
+        "notes": { "type": "string", "maxLength": 300 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fileName", "docType", "version", "sizeLabel", "uploadedBy", "status", "ownerId", "createdAt"]
+    },
+    "StaffDirectoryEntry": {
+      "title": "StaffDirectoryEntry",
+      "description": "Non-PII staff and insurer viewer directory record visible within the authenticated workspace.",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": {
+          "type": "string",
+          "enum": ["Administrator", "Desk Executive", "Medical Officer", "Senior Medical Officer", "Accounts", "Insurer Viewer"]
+        },
+        "branch": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "department": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Active", "Scoped", "Inactive"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employeeId", "fullName", "role", "branch", "department", "status", "ownerId", "createdAt"]
+    },
+    "RbacRule": {
+      "title": "RbacRule",
+      "description": "Enterprise RBAC permission matrix row defining capability access across roles.",
+      "type": "object",
+      "properties": {
+        "capability": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "adminAccess": { "type": "string", "maxLength": 30 },
+        "deskAccess": { "type": "string", "maxLength": 30 },
+        "moAccess": { "type": "string", "maxLength": 30 },
+        "seniorMoAccess": { "type": "string", "maxLength": 30 },
+        "accountsAccess": { "type": "string", "maxLength": 30 },
+        "insurerAccess": { "type": "string", "maxLength": 30 },
+        "sortOrder": { "type": "number" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["capability", "adminAccess", "deskAccess", "moAccess", "seniorMoAccess", "accountsAccess", "insurerAccess", "sortOrder", "ownerId", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with PII strictly restricted to owner or admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator role grants."
+    },
+    "/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/CashlessClaim" },
+      "description": "Primary cashless health claims collection."
+    },
+    "/claims/{claimId}/auditEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AuditEvent" },
+      "description": "Append-only immutable audit timeline for each claim."
+    },
+    "/claims/{claimId}/billItems/{itemId}": {
+      "schema": { "$ref": "#/entities/BillLineItem" },
+      "description": "Final bill line items per claim."
+    },
+    "/claims/{claimId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/ClaimDocument" },
+      "description": "Versioned document metadata per claim."
+    },
+    "/staffDirectory/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffDirectoryEntry" },
+      "description": "Operational non-PII staff and insurer directory scoped by workspace owner or admin."
+    },
+    "/rbacMatrix/{ruleId}": {
+      "schema": { "$ref": "#/entities/RbacRule" },
+      "description": "Enterprise RBAC permission matrix rows scoped by workspace owner or admin."
+    }
+  }
+}

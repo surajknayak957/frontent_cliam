@@ -1,0 +1,401 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Shared Primitives ----------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'surajknayak957@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidRole(role) {
+      return role in [
+        'Administrator',
+        'Desk Executive',
+        'Medical Officer',
+        'Senior Medical Officer',
+        'Accounts',
+        'Insurer Viewer'
+      ];
+    }
+
+    function isValidStage(stage) {
+      return stage in [
+        'Registered',
+        'Under Review',
+        'Query Raised',
+        'Initial Approval',
+        'Enhancement',
+        'Final Bill',
+        'Finally Approved',
+        'Denied',
+        'Closed'
+      ];
+    }
+
+    function isValidNonEmptyString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'branch', 'department', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'employeeId', 'role', 'branch', 'department', 'insurerScope', 'mobile', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && isValidNonEmptyString(data.displayName, 1, 120)
+        && isValidNonEmptyString(data.email, 3, 180)
+        && isValidRole(data.role)
+        && isValidNonEmptyString(data.branch, 1, 80)
+        && isValidNonEmptyString(data.department, 1, 80)
+        && isValidOptionalString(data, 'employeeId', 40)
+        && isValidOptionalString(data, 'insurerScope', 80)
+        && isValidOptionalString(data, 'mobile', 30)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClaim(data) {
+      return data.keys().hasAll([
+          'claimNumber', 'memberId', 'memberName', 'relation', 'genderAge',
+          'corporate', 'employeeNo', 'coverWindow', 'policyNumber', 'insurer',
+          'hospital', 'treatingDoctor', 'roomCategory', 'roomRentPerDay',
+          'roomRentLimitPerDay', 'totalSumInsured', 'availableFloater',
+          'admissionDate', 'diagnosis', 'treatmentLine', 'estimatedAmount',
+          'initialApprovedAmount', 'finalApprovedAmount', 'coPayPercent',
+          'stage', 'slaMinutesElapsed', 'slaPaused', 'branch', 'ownerId',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'claimNumber', 'memberId', 'memberName', 'relation', 'genderAge',
+          'corporate', 'employeeNo', 'coverWindow', 'policyNumber', 'insurer',
+          'hospital', 'rohiniId', 'treatingDoctor', 'roomCategory', 'roomRentPerDay',
+          'roomRentLimitPerDay', 'totalSumInsured', 'availableFloater',
+          'admissionDate', 'diagnosis', 'treatmentLine', 'estimatedAmount',
+          'initialApprovedAmount', 'finalApprovedAmount', 'coPayPercent',
+          'stage', 'slaMinutesElapsed', 'slaPaused', 'denialReason', 'notes',
+          'branch', 'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.claimNumber)
+        && isValidId(data.memberId)
+        && isValidNonEmptyString(data.memberName, 1, 120)
+        && isValidNonEmptyString(data.relation, 1, 40)
+        && isValidNonEmptyString(data.genderAge, 1, 40)
+        && isValidNonEmptyString(data.corporate, 1, 120)
+        && isValidNonEmptyString(data.employeeNo, 1, 40)
+        && isValidNonEmptyString(data.coverWindow, 1, 60)
+        && isValidNonEmptyString(data.policyNumber, 2, 60)
+        && isValidNonEmptyString(data.insurer, 2, 120)
+        && isValidNonEmptyString(data.hospital, 2, 140)
+        && isValidOptionalString(data, 'rohiniId', 40)
+        && isValidNonEmptyString(data.treatingDoctor, 2, 120)
+        && isValidNonEmptyString(data.roomCategory, 1, 80)
+        && data.roomRentPerDay is number && data.roomRentPerDay >= 0 && data.roomRentPerDay <= 1000000
+        && data.roomRentLimitPerDay is number && data.roomRentLimitPerDay >= 0 && data.roomRentLimitPerDay <= 1000000
+        && data.totalSumInsured is number && data.totalSumInsured >= 0 && data.totalSumInsured <= 100000000
+        && data.availableFloater is number && data.availableFloater >= 0 && data.availableFloater <= 100000000
+        && isValidNonEmptyString(data.admissionDate, 8, 20)
+        && isValidNonEmptyString(data.diagnosis, 2, 240)
+        && isValidNonEmptyString(data.treatmentLine, 2, 180)
+        && data.estimatedAmount is number && data.estimatedAmount >= 0 && data.estimatedAmount <= 100000000
+        && data.initialApprovedAmount is number && data.initialApprovedAmount >= 0 && data.initialApprovedAmount <= 100000000
+        && data.finalApprovedAmount is number && data.finalApprovedAmount >= 0 && data.finalApprovedAmount <= 100000000
+        && data.coPayPercent is number && data.coPayPercent >= 0 && data.coPayPercent <= 100
+        && isValidStage(data.stage)
+        && data.slaMinutesElapsed is number && data.slaMinutesElapsed >= 0 && data.slaMinutesElapsed <= 100000
+        && data.slaPaused is bool
+        && isValidOptionalString(data, 'denialReason', 160)
+        && isValidOptionalString(data, 'notes', 2000)
+        && isValidNonEmptyString(data.branch, 1, 80)
+        && isValidId(data.ownerId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditEvent(data) {
+      return data.keys().hasAll(['title', 'actorName', 'actorRole', 'branch', 'detail', 'createdBy', 'createdAt'])
+        && data.keys().hasOnly(['title', 'actorName', 'actorRole', 'branch', 'detail', 'createdBy', 'createdAt'])
+        && isValidNonEmptyString(data.title, 1, 140)
+        && isValidNonEmptyString(data.actorName, 1, 120)
+        && isValidNonEmptyString(data.actorRole, 1, 60)
+        && isValidNonEmptyString(data.branch, 1, 80)
+        && isValidNonEmptyString(data.detail, 1, 300)
+        && isValidId(data.createdBy)
+        && data.createdBy == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidBillItem(data) {
+      return data.keys().hasAll(['category', 'description', 'qty', 'billed', 'deducted', 'reason', 'admissible', 'exemptFromRatio', 'nonPayableDeduction', 'sortOrder', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['category', 'description', 'qty', 'billed', 'deducted', 'reason', 'admissible', 'exemptFromRatio', 'nonPayableDeduction', 'sortOrder', 'updatedBy', 'updatedAt'])
+        && isValidNonEmptyString(data.category, 1, 60)
+        && isValidNonEmptyString(data.description, 1, 200)
+        && data.qty is number && data.qty >= 0 && data.qty <= 10000
+        && data.billed is number && data.billed >= 0 && data.billed <= 100000000
+        && data.deducted is number && data.deducted >= 0 && data.deducted <= 100000000
+        && isValidNonEmptyString(data.reason, 0, 160)
+        && data.admissible is number && data.admissible >= 0 && data.admissible <= 100000000
+        && data.exemptFromRatio is bool
+        && data.nonPayableDeduction is number && data.nonPayableDeduction >= 0 && data.nonPayableDeduction <= 100000000
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 10000
+        && isValidId(data.updatedBy)
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClaimDocument(data) {
+      return data.keys().hasAll(['fileName', 'docType', 'version', 'sizeLabel', 'uploadedBy', 'status', 'ownerId', 'createdAt'])
+        && data.keys().hasOnly(['fileName', 'docType', 'version', 'sizeLabel', 'uploadedBy', 'status', 'notes', 'ownerId', 'createdAt'])
+        && isValidNonEmptyString(data.fileName, 1, 160)
+        && isValidNonEmptyString(data.docType, 1, 60)
+        && data.version is number && data.version >= 1 && data.version <= 999
+        && isValidNonEmptyString(data.sizeLabel, 1, 30)
+        && isValidNonEmptyString(data.uploadedBy, 1, 120)
+        && data.status in ['Active', 'Verified', 'Superseded']
+        && isValidOptionalString(data, 'notes', 300)
+        && isValidId(data.ownerId)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidStaffEntry(data) {
+      return data.keys().hasAll(['employeeId', 'fullName', 'role', 'branch', 'department', 'status', 'ownerId', 'createdAt'])
+        && data.keys().hasOnly(['employeeId', 'fullName', 'role', 'branch', 'department', 'status', 'ownerId', 'createdAt'])
+        && isValidId(data.employeeId)
+        && isValidNonEmptyString(data.fullName, 1, 120)
+        && isValidRole(data.role)
+        && isValidNonEmptyString(data.branch, 1, 80)
+        && isValidNonEmptyString(data.department, 1, 80)
+        && data.status in ['Active', 'Scoped', 'Inactive']
+        && isValidId(data.ownerId)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidRbacRule(data) {
+      return data.keys().hasAll(['capability', 'adminAccess', 'deskAccess', 'moAccess', 'seniorMoAccess', 'accountsAccess', 'insurerAccess', 'sortOrder', 'ownerId', 'updatedAt'])
+        && data.keys().hasOnly(['capability', 'adminAccess', 'deskAccess', 'moAccess', 'seniorMoAccess', 'accountsAccess', 'insurerAccess', 'sortOrder', 'ownerId', 'updatedAt'])
+        && isValidNonEmptyString(data.capability, 1, 140)
+        && isValidNonEmptyString(data.adminAccess, 1, 30)
+        && isValidNonEmptyString(data.deskAccess, 1, 30)
+        && isValidNonEmptyString(data.moAccess, 1, 30)
+        && isValidNonEmptyString(data.seniorMoAccess, 1, 30)
+        && isValidNonEmptyString(data.accountsAccess, 1, 30)
+        && isValidNonEmptyString(data.insurerAccess, 1, 30)
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000
+        && isValidId(data.ownerId)
+        && data.updatedAt is timestamp;
+    }
+
+    function canAccessParentClaim(claimId) {
+      let parent = get(/databases/$(database)/documents/claims/$(claimId));
+      return isSignedIn() && (parent.data.ownerId == request.auth.uid || isAdmin());
+    }
+
+    // ---------- Connection Probe ----------
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // ---------- Admins ----------
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // ---------- Private User Profiles (PII Isolated) ----------
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (incoming().role != 'Administrator' || isAdmin());
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'employeeId', 'role', 'branch', 'department', 'insurerScope', 'mobile', 'updatedAt'])) ||
+          (isOwner(userId) && incoming().role == existing().role && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'employeeId', 'branch', 'department', 'insurerScope', 'mobile', 'updatedAt']))
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // ---------- Cashless Claims ----------
+    match /claims/{claimId} {
+      allow get: if isValidId(claimId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified()
+        && isValidId(claimId)
+        && isValidClaim(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(claimId)
+        && isValidClaim(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().claimNumber == existing().claimNumber
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().ownerId == request.auth.uid &&
+            existing().stage != 'Closed' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'stage', 'initialApprovedAmount', 'finalApprovedAmount',
+              'availableFloater', 'slaPaused', 'slaMinutesElapsed',
+              'denialReason', 'notes', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(claimId) && isAdmin();
+
+      // Immutable Audit Timeline
+      match /auditEvents/{eventId} {
+        allow get: if isValidId(claimId) && isValidId(eventId) && canAccessParentClaim(claimId);
+        allow list: if isValidId(claimId) && canAccessParentClaim(claimId);
+        allow create: if isVerified()
+          && isValidId(claimId)
+          && isValidId(eventId)
+          && isValidAuditEvent(incoming())
+          && incoming().createdAt == request.time
+          && canAccessParentClaim(claimId);
+        allow update, delete: if false;
+      }
+
+      // Final Bill Line Items
+      match /billItems/{itemId} {
+        allow get: if isValidId(claimId) && isValidId(itemId) && canAccessParentClaim(claimId);
+        allow list: if isValidId(claimId) && canAccessParentClaim(claimId);
+        allow create: if isVerified()
+          && isValidId(claimId)
+          && isValidId(itemId)
+          && isValidBillItem(incoming())
+          && incoming().updatedAt == request.time
+          && canAccessParentClaim(claimId);
+        allow update: if isVerified()
+          && isValidId(claimId)
+          && isValidId(itemId)
+          && isValidBillItem(incoming())
+          && incoming().updatedAt == request.time
+          && canAccessParentClaim(claimId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'category', 'description', 'qty', 'billed', 'deducted',
+            'reason', 'admissible', 'exemptFromRatio', 'nonPayableDeduction',
+            'sortOrder', 'updatedBy', 'updatedAt'
+          ]);
+        allow delete: if isValidId(claimId) && isValidId(itemId) && canAccessParentClaim(claimId);
+      }
+
+      // Claim Documents (Metadata & Versioning)
+      match /documents/{docId} {
+        allow get: if isValidId(claimId) && isValidId(docId) && canAccessParentClaim(claimId);
+        allow list: if isValidId(claimId) && canAccessParentClaim(claimId);
+        allow create: if isVerified()
+          && isValidId(claimId)
+          && isValidId(docId)
+          && isValidClaimDocument(incoming())
+          && incoming().ownerId == request.auth.uid
+          && incoming().createdAt == request.time
+          && canAccessParentClaim(claimId);
+        allow update: if isVerified()
+          && isValidId(claimId)
+          && isValidId(docId)
+          && isValidClaimDocument(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && canAccessParentClaim(claimId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes']);
+        allow delete: if isValidId(claimId) && isValidId(docId) && (existing().ownerId == request.auth.uid || isAdmin());
+      }
+    }
+
+    // ---------- Staff & Insurer Directory (Non-PII) ----------
+    match /staffDirectory/{staffId} {
+      allow get: if isValidId(staffId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified()
+        && isValidId(staffId)
+        && isValidStaffEntry(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isVerified()
+        && isValidId(staffId)
+        && isValidStaffEntry(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && (
+          isAdmin() ||
+          (existing().ownerId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'role', 'branch', 'department', 'status']))
+        );
+      allow delete: if isValidId(staffId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // ---------- RBAC Permission Matrix ----------
+    match /rbacMatrix/{ruleId} {
+      allow get: if isValidId(ruleId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified()
+        && isValidId(ruleId)
+        && isValidRbacRule(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(ruleId)
+        && isValidRbacRule(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().ownerId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly([
+            'capability', 'adminAccess', 'deskAccess', 'moAccess',
+            'seniorMoAccess', 'accountsAccess', 'insurerAccess', 'sortOrder', 'updatedAt'
+          ]))
+        );
+      allow delete: if isValidId(ruleId) && isAdmin();
+    }
+  }
+}

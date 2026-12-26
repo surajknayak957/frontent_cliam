@@ -1,0 +1,510 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClaimFlow — Enterprise Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8d5563f9b41b3306===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#1B5E20',
+        'warning': '#ED6C02',
+        'on-warning': '#2B2B2B',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#8A3C00',
+        'info': '#0288D1',
+        'on-info': '#1A1A1A',
+        'info-container': '#E1F5FE',
+        'on-info-container': '#01579B',
+        'light-primary': '#1565C0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#003063',
+        'light-secondary': '#1976D2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF1FF',
+        'light-on-secondary-container': '#004786',
+        'light-error': '#D32F2F',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEBEE',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#191C21',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E7E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E1E2EA',
+        'light-on-surface': '#191C21',
+        'light-on-surface-variant': '#424752',
+        'light-outline': '#727783',
+        'light-outline-variant': '#D0D5DD',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1565C0',
+        'dark-on-primary-container': '#DAE5FF',
+        'dark-secondary': '#A5C8FF',
+        'dark-on-secondary': '#00315F',
+        'dark-secondary-container': '#004786',
+        'dark-on-secondary-container': '#D4E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111319',
+        'dark-on-background': '#E1E2EA',
+        'dark-surface': '#191C21',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0B0E14',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A30',
+        'dark-on-surface': '#E1E2EA',
+        'dark-on-surface-variant': '#C2C6D4',
+        'dark-outline': '#8C919D',
+        'dark-outline-variant': '#2E333D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Chivo Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-screen bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen flex">
+    <!-- Collapsible Role-Based Sidebar -->
+    <aside id="sidebar" class="w-64 shrink-0 min-h-screen bg-light-surface dark:bg-dark-surface border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between transition-transform duration-surface-enter">
+      <div class="flex flex-col gap-gutter-md p-gutter-md">
+        <!-- Brand -->
+        <div class="flex items-center justify-between px-2 py-1">
+          <a href="../landing-page/LandingPage.html" class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-[20px]">health_and_safety</span>
+            </div>
+            <div>
+              <div class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface leading-none">ClaimFlow</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Arogya Mitra TPA</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Role Switcher (Demonstrates Role-Based Dynamic Menu) -->
+        <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container p-2.5 border border-light-outline-variant dark:border-dark-outline-variant">
+          <label class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Active Role View</label>
+          <select id="roleSelector" class="w-full rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-2.5 py-1.5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+            <option value="Administrator">Administrator (KR)</option>
+            <option value="Desk Executive">Desk Executive (SG)</option>
+            <option value="Medical Officer">Medical Officer (FA)</option>
+            <option value="Senior Medical Officer">Senior Medical Officer</option>
+            <option value="Accounts">Accounts (PI)</option>
+            <option value="Insurer Viewer">Insurer Viewer (Star Health)</option>
+          </select>
+        </div>
+
+        <!-- Dynamic Navigation Menu -->
+        <nav class="flex flex-col gap-1" aria-label="Main Navigation">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#claims" data-roles="all" class="flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">assignment</span><span>Cashless Claims</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">48</span>
+          </a>
+          <a href="#register-claim" data-roles="Administrator,Desk Executive" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">add_circle</span>
+            <span>Register Claim</span>
+          </a>
+          <a href="#final-bill" data-roles="Administrator,Desk Executive,Medical Officer,Senior Medical Officer" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+            <span>Final Bill Engine</span>
+          </a>
+          <a href="#members" data-roles="Administrator,Desk Executive,Medical Officer,Senior Medical Officer" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">group</span>
+            <span>Members (3.1L)</span>
+          </a>
+          <a href="#hospitals" data-roles="Administrator,Desk Executive,Medical Officer,Senior Medical Officer" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">local_hospital</span>
+            <span>Network Hospitals</span>
+          </a>
+          <a href="#policies" data-roles="Administrator,Desk Executive,Accounts" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">policy</span>
+            <span>Policies &amp; Corporates</span>
+          </a>
+          <a href="#reports" data-roles="Administrator,Senior Medical Officer,Accounts,Insurer Viewer" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+            <span>SLA &amp; Reports</span>
+          </a>
+          <a href="#masters" data-roles="Administrator" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+            <span>Masters &amp; Users</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md">KR</div>
+          <div>
+            <div class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface leading-tight">Dr. Kavitha Reddy</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Begumpet HQ</div>
+          </div>
+        </div>
+        <a href="../login-page/LoginPage.html" aria-label="Sign out" class="p-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Sticky Glassmorphic Topbar -->
+      <header class="sticky top-0 z-30 h-16 px-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface/85 dark:bg-dark-surface/85 backdrop-blur-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md flex-1 max-w-xl">
+          <button id="toggleSidebar" type="button" aria-label="Toggle sidebar" class="p-2 rounded-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+          <div class="relative flex-1 hidden sm:flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-[20px]">search</span>
+            <input type="search" placeholder="Search Claim ID, Member ID, Corporate, or Mobile..." class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container pl-10 pr-4 py-2 font-body text-body-md">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select aria-label="Language" class="hidden md:block rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-2.5 py-1.5 font-label text-label-sm">
+            <option>EN</option>
+            <option>HI</option>
+            <option>TE</option>
+          </select>
+
+          <button id="themeBtn" type="button" aria-label="Toggle dark mode" class="w-10 h-10 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+          </button>
+
+          <div class="relative">
+            <button id="notifBtn" type="button" aria-label="Notifications" class="w-10 h-10 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center hover:bg-light-surface-container relative">
+              <span class="material-symbols-outlined text-[20px]">notifications</span>
+              <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-light-error"></span>
+            </button>
+            <div id="notifPopover" hidden class="absolute right-0 mt-2 w-80 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-lg p-gutter-md z-40">
+              <div class="font-headline text-title-md mb-2">SLA &amp; Claim Alerts</div>
+              <div class="flex flex-col gap-2 font-body text-body-sm">
+                <div class="p-2 rounded-md bg-warning-container text-on-warning-container">AM-HYD-2627-04198 approaching 1-hr SLA (11 min left)</div>
+                <div class="p-2 rounded-md bg-info-container text-on-info-container">Enhancement ₹1.25L requested by Apollo Jubilee Hills</div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            <span class="hidden sm:inline">New Claim</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Breadcrumb + Role Banner -->
+      <div class="px-gutter-lg pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-2 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span>ClaimFlow</span>
+          <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+          <span class="font-label text-light-on-surface dark:text-dark-on-surface">Enterprise Dashboard</span>
+        </div>
+        <div id="roleBanner" class="px-3 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-sm">
+          Role: Administrator • Full Multi-Branch Access
+        </div>
+      </div>
+
+      <!-- Main Dashboard Content -->
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- 6 KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-gutter-md">
+          <article class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md shadow-sm">
+            <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="font-label text-label-sm">Today&#39;s Claims</span>
+              <span class="material-symbols-outlined text-light-primary text-[20px]">today</span>
+            </div>
+            <div class="mt-2 font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">184</div>
+            <div class="mt-1 font-body text-body-sm text-success">+12.4% vs yesterday</div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md shadow-sm">
+            <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="font-label text-label-sm">Pending Claims</span>
+              <span class="material-symbols-outlined text-warning text-[20px]">pending_actions</span>
+            </div>
+            <div class="mt-2 font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">48</div>
+            <div class="mt-1 font-body text-body-sm text-on-warning-container">9 under 15m SLA</div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md shadow-sm">
+            <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="font-label text-label-sm">Approved Claims</span>
+              <span class="material-symbols-outlined text-success text-[20px]">check_circle</span>
+            </div>
+            <div class="mt-2 font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">4,128</div>
+            <div class="mt-1 font-body text-body-sm text-light-on-surface-variant tabular-nums">₹38.4 Cr settled</div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md shadow-sm">
+            <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="font-label text-label-sm">Denied Claims</span>
+              <span class="material-symbols-outlined text-light-error text-[20px]">cancel</span>
+            </div>
+            <div class="mt-2 font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">196</div>
+            <div class="mt-1 font-body text-body-sm text-light-on-surface-variant tabular-nums">3.7% denial ratio</div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md shadow-sm">
+            <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="font-label text-label-sm">Enhancements</span>
+              <span class="material-symbols-outlined text-info text-[20px]">trending_up</span>
+            </div>
+            <div class="mt-2 font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">31</div>
+            <div class="mt-1 font-body text-body-sm text-on-info-container">14 awaiting MO</div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md shadow-sm">
+            <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="font-label text-label-sm">Closed Claims</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]">inventory_2</span>
+            </div>
+            <div class="mt-2 font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">3,890</div>
+            <div class="mt-1 font-body text-body-sm text-light-on-surface-variant">15-day reopen rule</div>
+          </article>
+        </section>
+
+        <!-- Charts Row: Claims Trend + Approval Ratio -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-8 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Monthly Cashless Claims Trend</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Registered vs Finally Approved across 4 partner insurers</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">94.2% &lt; 1 Hr SLA</span>
+            </div>
+            <svg viewBox="0 0 640 200" class="w-full h-48" role="img" aria-label="Claims Trend Chart">
+              <line x1="40" y1="170" x2="620" y2="170" stroke="currentColor" stroke-opacity="0.15"></line>
+              <line x1="40" y1="115" x2="620" y2="115" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"></line>
+              <line x1="40" y1="60" x2="620" y2="60" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"></line>
+              <polyline fill="none" stroke="#1565C0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="60,130 150,112 240,118 330,86 420,92 510,64 600,48"></polyline>
+              <polyline fill="none" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="60,145 150,128 240,132 330,104 420,108 510,82 600,66"></polyline>
+              <circle cx="600" cy="48" r="5" fill="#1565C0"></circle>
+              <circle cx="600" cy="66" r="5" fill="#2E7D32"></circle>
+              <text x="55" y="190" font-size="11" fill="currentColor" opacity="0.6">Jun</text>
+              <text x="145" y="190" font-size="11" fill="currentColor" opacity="0.6">Jul</text>
+              <text x="235" y="190" font-size="11" fill="currentColor" opacity="0.6">Aug</text>
+              <text x="325" y="190" font-size="11" fill="currentColor" opacity="0.6">Sep</text>
+              <text x="415" y="190" font-size="11" fill="currentColor" opacity="0.6">Oct</text>
+              <text x="505" y="190" font-size="11" fill="currentColor" opacity="0.6">Nov</text>
+              <text x="592" y="190" font-size="11" fill="currentColor" opacity="0.6">Dec</text>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-4 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Approval &amp; Deduction Mix</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Release 1.0 rule-based adjudication</p>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div>
+                <div class="flex justify-between font-body text-body-sm mb-1"><span>Approved Admissible</span><span class="font-mono tabular-nums">79.4%</span></div>
+                <div class="h-2.5 rounded-full bg-light-surface-container-high"><div class="h-2.5 rounded-full bg-success" style="width:79.4%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-body text-body-sm mb-1"><span>Room Rent &amp; Proportionate</span><span class="font-mono tabular-nums">11.2%</span></div>
+                <div class="h-2.5 rounded-full bg-light-surface-container-high"><div class="h-2.5 rounded-full bg-warning" style="width:11.2%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-body text-body-sm mb-1"><span>Non-Payables &amp; Co-Pay</span><span class="font-mono tabular-nums">9.4%</span></div>
+                <div class="h-2.5 rounded-full bg-light-surface-container-high"><div class="h-2.5 rounded-full bg-light-error" style="width:9.4%"></div></div>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between font-body text-body-sm">
+              <span>Zero Calculation Drift</span>
+              <span class="font-mono text-success">100% Audited</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Grid: Live Cashless Queue + Top Hospitals/Insurers -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-8 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Priority Cashless Queue (1-Hr SLA)</h2>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Begumpet Cashless Desk</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="border-b border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <tr>
+                    <th class="py-2.5 pr-4 font-label text-label-sm uppercase">Claim ID</th>
+                    <th class="py-2.5 pr-4 font-label text-label-sm uppercase">Member &amp; Corporate</th>
+                    <th class="py-2.5 pr-4 font-label text-label-sm uppercase">Hospital</th>
+                    <th class="py-2.5 pr-4 font-label text-label-sm uppercase">Stage</th>
+                    <th class="py-2.5 text-right font-label text-label-sm uppercase">Estimate</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant font-body text-body-md">
+                  <tr>
+                    <td class="py-3 pr-4 font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">AM-HYD-2627-04198</td>
+                    <td class="py-3 pr-4">Raghavendra Rao • Vistara Infotech</td>
+                    <td class="py-3 pr-4">Apollo Jubilee Hills</td>
+                    <td class="py-3 pr-4"><span class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm">Under Review</span></td>
+                    <td class="py-3 text-right font-mono text-mono-md tabular-nums">₹1,85,000</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">AM-HYD-2627-04195</td>
+                    <td class="py-3 pr-4">Lakshmi Narayana • Deccan Auto</td>
+                    <td class="py-3 pr-4">KIMS Secunderabad</td>
+                    <td class="py-3 pr-4"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Query Raised</span></td>
+                    <td class="py-3 text-right font-mono text-mono-md tabular-nums">₹2,40,000</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">AM-HYD-2627-04191</td>
+                    <td class="py-3 pr-4">Ananya Deshmukh • TechNova Labs</td>
+                    <td class="py-3 pr-4">Yashoda Somajiguda</td>
+                    <td class="py-3 pr-4"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Finally Approved</span></td>
+                    <td class="py-3 text-right font-mono text-mono-md tabular-nums">₹1,12,450</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Top Partner Insurers</h2>
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container">
+                <div>
+                  <div class="font-label text-label-lg">Star Health Allied</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">1,840 claims • 95.1% SLA</div>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums">₹14.2 Cr</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container">
+                <div>
+                  <div class="font-label text-label-lg">ICICI Lombard GIC</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">1,420 claims • 93.8% SLA</div>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums">₹11.6 Cr</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container">
+                <div>
+                  <div class="font-label text-label-lg">Niva Bupa Health</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">1,080 claims • 94.6% SLA</div>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums">₹8.1 Cr</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var themeBtn = document.getElementById('themeBtn');
+      themeBtn.addEventListener('click', function () {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      var notifBtn = document.getElementById('notifBtn');
+      var notifPopover = document.getElementById('notifPopover');
+      notifBtn.addEventListener('click', function () {
+        notifPopover.hidden = !notifPopover.hidden;
+      });
+
+      var sidebar = document.getElementById('sidebar');
+      var toggleSidebar = document.getElementById('toggleSidebar');
+      toggleSidebar.addEventListener('click', function () {
+        sidebar.classList.toggle('hidden');
+      });
+
+      var roleSelector = document.getElementById('roleSelector');
+      var roleBanner = document.getElementById('roleBanner');
+      roleSelector.addEventListener('change', function () {
+        var role = roleSelector.value;
+        roleBanner.textContent = role === 'Insurer Viewer'
+          ? 'Role: Insurer Viewer • Scoped Read-Only (Star Health Only)'
+          : 'Role: ' + role + ' • Active RBAC Permissions';
+        document.querySelectorAll('[data-roles]').forEach(function (el) {
+          var allowed = el.getAttribute('data-roles');
+          el.hidden = !(allowed === 'all' || allowed.indexOf(role) !== -1);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

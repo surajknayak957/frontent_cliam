@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClaimFlow — Register &amp; OTP Verification</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8d5563f9b41b3306===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#1B5E20',
+        'warning': '#ED6C02',
+        'on-warning': '#2B2B2B',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#8A3C00',
+        'info': '#0288D1',
+        'on-info': '#1A1A1A',
+        'info-container': '#E1F5FE',
+        'on-info-container': '#01579B',
+        'light-primary': '#1565C0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#003063',
+        'light-secondary': '#1976D2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF1FF',
+        'light-on-secondary-container': '#004786',
+        'light-error': '#D32F2F',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEBEE',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#191C21',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E7E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E1E2EA',
+        'light-on-surface': '#191C21',
+        'light-on-surface-variant': '#424752',
+        'light-outline': '#727783',
+        'light-outline-variant': '#D0D5DD',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1565C0',
+        'dark-on-primary-container': '#DAE5FF',
+        'dark-secondary': '#A5C8FF',
+        'dark-on-secondary': '#00315F',
+        'dark-secondary-container': '#004786',
+        'dark-on-secondary-container': '#D4E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111319',
+        'dark-on-background': '#E1E2EA',
+        'dark-surface': '#191C21',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0B0E14',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A30',
+        'dark-on-surface': '#E1E2EA',
+        'dark-on-surface-variant': '#C2C6D4',
+        'dark-outline': '#8C919D',
+        'dark-outline-variant': '#2E333D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Chivo Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-screen bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased py-gutter-xl px-gutter-md">
+
+  <main class="max-w-3xl mx-auto flex flex-col gap-gutter-lg">
+    <div class="flex items-center justify-between">
+      <a href="../landing-page/LandingPage.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]">health_and_safety</span>
+        </div>
+        <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">ClaimFlow</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <button id="showRegisterBtn" type="button" class="px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">1. Account Details</button>
+        <button id="showOtpBtn" type="button" class="px-3 py-1.5 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-sm">2. OTP Verification</button>
+      </div>
+    </div>
+
+    <!-- Step 1: Enterprise Registration Card -->
+    <section id="registerCard" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+      <div>
+        <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Create Enterprise Account</h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Register a TPA staff member or partner insurer viewer with branch &amp; role assignment.</p>
+      </div>
+
+      <form class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md" onsubmit="return false;">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Company Name</span>
+          <input type="text" value="Arogya Mitra TPA Services Pvt Ltd" class="rounded-md border border-light-outline-variant bg-light-surface dark:bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Company Code</span>
+          <input type="text" value="AMTPA-01" class="rounded-md border border-light-outline-variant bg-light-surface dark:bg-dark-surface-container-low px-3.5 py-2.5 font-mono text-mono-md">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Branch</span>
+          <select class="rounded-md border border-light-outline-variant bg-light-surface dark:bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md">
+            <option>Hyderabad — Begumpet HQ</option>
+            <option>Bengaluru — Indiranagar</option>
+            <option>Chennai — Nungambakkam</option>
+            <option>Mumbai — Andheri East</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Employee ID</span>
+          <input type="text" placeholder="e.g. AM-HYD-1088" class="rounded-md border border-light-outline-variant bg-light-surface dark:bg-dark-surface-container-low px-3.5 py-2.5 font-mono text-mono-md">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Full Name</span>
+          <input type="text" placeholder="Dr. Farhan Ali" class="rounded-md border border-light-outline-variant bg-light-surface dark:bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Role</span>
+          <select class="rounded-md border border-light-outline-variant bg-light-surface dark:bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md">
+            <option>Desk Executive</option>
+            <option>Medical Officer</option>
+            <option>Senior Medical Officer</option>
+            <option>Accounts</option>
+            <option>Insurer Viewer</option>
+            <option>Administrator</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Department</span>
+          <select class="rounded-md border border-light-outline-variant bg-light-surface dark:bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md">
+            <option>Cashless Pre-Auth Desk</option>
+            <option>Medical Audit &amp; Adjudication</option>
+            <option>Accounts &amp; Insurer Reporting</option>
+            <option>IT &amp; Operations</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Mobile Number</span>
+          <input type="tel" inputmode="numeric" placeholder="+91 98490 12345" class="rounded-md border border-light-outline-variant bg-light-surface dark:bg-dark-surface-container-low px-3.5 py-2.5 font-mono text-mono-md">
+        </label>
+
+        <label class="md:col-span-2 flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Corporate Email</span>
+          <input type="email" inputmode="email" placeholder="farhan.ali@arogyamitra.in" class="rounded-md border border-light-outline-variant bg-light-surface dark:bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md">
+        </label>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Password</span>
+            <input type="password" value="StrongPass@2026" class="rounded-md border border-light-outline-variant bg-light-surface dark:bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md">
+          </label>
+          <div class="flex items-center gap-1.5 mt-1">
+            <div class="h-1.5 flex-1 rounded-full bg-success"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-success"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-success"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-light-surface-container-high"></div>
+            <span class="font-label text-label-sm text-success">Strong</span>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Confirm Password</span>
+          <input type="password" value="StrongPass@2026" class="rounded-md border border-light-outline-variant bg-light-surface dark:bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md">
+        </label>
+
+        <label class="md:col-span-2 flex items-start gap-2.5 pt-2 cursor-pointer">
+          <input type="checkbox" checked class="mt-0.5 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            I agree to Arogya Mitra TPA data confidentiality, PHI protection, and audit logging policies.
+          </span>
+        </label>
+
+        <div class="md:col-span-2 flex flex-col sm:flex-row items-center justify-between gap-gutter-md pt-2">
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Already have an account? <a href="../login-page/LoginPage.html" class="font-label text-light-primary hover:underline">Sign In</a>
+          </p>
+          <button id="proceedOtpBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-light-primary text-light-on-primary hover:bg-light-secondary font-label text-label-lg transition-colors shadow-sm">
+            <span>Create Account &amp; Verify OTP</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 2: Dual Email & Phone OTP Verification Card -->
+    <section id="otpCard" hidden class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]">mark_email_read</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Verify Email &amp; Mobile OTP</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Enter the 6-digit verification codes sent to your corporate email and registered mobile.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex flex-col gap-2">
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Email Verification Code</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Sent to farhan.ali@arogyamitra.in</span>
+          <input type="text" maxlength="6" value="482910" class="mt-1 rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-mono text-title-lg tracking-widest text-center">
+        </div>
+        <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex flex-col gap-2">
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Phone Verification Code</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Sent to +91 98490 •••45</span>
+          <input type="text" maxlength="6" value="739204" class="mt-1 rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-mono text-title-lg tracking-widest text-center">
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <button id="backToRegBtn" type="button" class="px-4 py-2 rounded-md border border-light-outline-variant font-label text-label-lg text-light-on-surface-variant">Back</button>
+        <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-success text-on-success font-label text-label-lg shadow-sm">
+          <span class="material-symbols-outlined text-[18px]">verified</span>
+          <span>Complete Registration</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var reg = document.getElementById('registerCard');
+      var otp = document.getElementById('otpCard');
+      var b1 = document.getElementById('showRegisterBtn');
+      var b2 = document.getElementById('showOtpBtn');
+      var proceed = document.getElementById('proceedOtpBtn');
+      var back = document.getElementById('backToRegBtn');
+
+      function showOtp() {
+        reg.hidden = true;
+        otp.hidden = false;
+        b2.className = 'px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm';
+        b1.className = 'px-3 py-1.5 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-sm';
+      }
+      function showReg() {
+        reg.hidden = false;
+        otp.hidden = true;
+        b1.className = 'px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm';
+        b2.className = 'px-3 py-1.5 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-sm';
+      }
+
+      b1.addEventListener('click', showReg);
+      b2.addEventListener('click', showOtp);
+      proceed.addEventListener('click', showOtp);
+      back.addEventListener('click', showReg);
+    })();
+  </script>
+
+
+</body></html>
